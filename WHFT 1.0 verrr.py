@@ -37,6 +37,9 @@ option_1_rect.center = (main_width // 4, main_height // 2)
 option_2_rect = option_2.get_rect()
 option_2_rect.center = (3*main_width // 4, main_height // 2)
 
+def work_session_codes():
+    
+
 start = True
 while start:
     for event in pygame.event.get():
@@ -53,7 +56,7 @@ while start:
 
         if phase == 1:
             main_screen.blit(intro_bg_1, (0, 0))
-            if event.type == pygame.KEYDOWN: and event.key == pygame.K_SPACE: or event.type == pygame.MOUSEBUTTONDOWN:
+            if (event.type == pygame.KEYDOWN: and event.key == pygame.K_SPACE) or event.type == pygame.MOUSEBUTTONDOWN:
                main_screen.blit(intro_bg_2, (0, 0))
                intro_phase += 1
             if intro_phase == 1:
@@ -77,6 +80,12 @@ while start:
             if len(schedule) == 7:
                 print("schedule is now: ", schedule)
                 phase = 3
+            if phase == 3:
+                for i in range (1,8):
+                    if schedule [i] == "work session":
+                        work_session_codes()
+                    else:
+                        hang_out_codes()
 
     
     pygame.display.flip()
